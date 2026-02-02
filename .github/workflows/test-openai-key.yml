@@ -1,0 +1,39 @@
+name: Test OpenAI API Key
+
+on:
+  workflow_dispatch:
+    inputs:
+      openai_api_key:
+        description: 'OpenAI API Key to test'
+        required: true
+        type: string
+
+jobs:
+  test-api-key:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Test OpenAI API Key
+      env:
+        OPENAI_API_KEY: ${{ inputs.openai_api_key }}
+      run: node index.js
+
+    - name: API Key Test Results
+      if: success()
+      run: echo "✅ OpenAI API Key is valid and working!"
+
+    - name: API Key Test Failed
+      if: failure()
+      run: echo "❌ OpenAI API Key test failed. Please check the key and try again."

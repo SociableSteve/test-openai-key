@@ -49,3 +49,28 @@ The examples use `gpt-4o-mini` by default, but you can also use:
 - `gpt-4o`: Most capable but more expensive
 
 Check current pricing at [OpenAI Pricing](https://openai.com/pricing).
+
+## GitHub Actions API Key Testing
+
+The project includes a GitHub Action for testing API keys without committing them to your repository.
+
+**To use the GitHub Action:**
+
+1. Push this project to a GitHub repository
+2. Go to the "Actions" tab in your repository
+3. Click on "Test OpenAI API Key" workflow
+4. Click "Run workflow"
+5. Enter your OpenAI API key in the input field
+6. Click "Run workflow"
+
+The action will run the main `index.js` examples and show:
+- ✅ Basic chat completion results
+- 🔄 Streaming response example
+- 📊 Token usage information
+- 🚨 Detailed error messages if the key fails
+
+**Benefits:**
+- Test keys without exposing them locally
+- Share testing capability with team members
+- Clean environment testing
+- Full example functionality demonstration
